@@ -18,6 +18,6 @@
   },
   "homepage": "https://github.com/JSanoja/jsanoja-dev#readme",
   "engines": {
-    "node": "18"
+    "node": ">=22.12"
   }
 }

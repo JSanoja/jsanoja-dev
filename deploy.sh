@@ -1,11 +1,12 @@
-echo "Making public dir"
-mkdir public
-echo "Enter folder project"
+#!/bin/sh
+set -e
+echo "Cleaning public dir"
+rm -rf public && mkdir public
+echo "Installing dependencies"
 cd client
-echo "Install dependencies"
-npm i
-echo "Run build project"
+npm ci
+echo "Building and prerendering"
 npm run build
-echo "Moving client to public dir"
-mv ./dist/client/* ../public/
-echo "Finish deploy /public/ on jsanoja.dev!"
+echo "Copying build to public/"
+cp -r dist/client/browser/. ../public/
+echo "Ready to deploy public/ to jsanoja.dev"

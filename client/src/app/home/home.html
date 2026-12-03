@@ -1,0 +1,148 @@
+@let s = c();
+
+<a class="skip" href="#main">{{ s.lang === 'en' ? 'Skip to content' : 'Saltar al contenido' }}</a>
+
+<header class="bar">
+  <a class="mark" [routerLink]="s.lang === 'en' ? '/' : '/es'" aria-label="Juan Sanoja">JS</a>
+  <a class="switch" [routerLink]="s.nav.switchHref" [attr.hreflang]="s.nav.switchHreflang" [attr.lang]="s.nav.switchHreflang">
+    {{ s.nav.switchLabel }}
+  </a>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <svg class="topo" viewBox="0 0 1200 720" preserveAspectRatio="xMaxYMin slice" aria-hidden="true" focusable="false">
+      @for (d of topo; track $index) {
+        <path [attr.d]="d" pathLength="1" [style.--i]="$index" />
+      }
+    </svg>
+
+    <div class="hero-inner">
+      <picture class="photo">
+        <source srcset="img/juan-sanoja.webp" type="image/webp" />
+        <img src="img/juan-sanoja.jpg" width="640" height="640" [alt]="s.hero.photoAlt" fetchpriority="high" />
+      </picture>
+
+      <div class="hero-text">
+        <h1>{{ s.hero.name }}</h1>
+        <p class="role">{{ s.hero.role }}</p>
+        <p class="intro">{{ s.hero.intro }}</p>
+        <p class="location">{{ s.hero.location }}</p>
+        <p class="actions">
+          <a class="btn btn-primary" [href]="s.hero.primary.href" rel="me noopener" target="_blank">{{ s.hero.primary.label }}</a>
+          <a class="btn" [href]="s.hero.secondary.href" rel="me noopener" target="_blank">{{ s.hero.secondary.label }}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-built">
+    <h2 id="h-built">{{ s.highlightsTitle }}</h2>
+    <div class="ledger">
+      @for (h of s.highlights; track h.title) {
+        <article class="ledger-row">
+          <p class="figure">
+            <span class="figure-value">{{ h.figure }}</span>
+            <span class="figure-caption">{{ h.caption }}</span>
+          </p>
+          <div>
+            <h3>{{ h.title }}</h3>
+            <p>{{ h.body }}</p>
+            <p class="stack">{{ h.stack }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="h-exp">
+    <h2 id="h-exp">{{ s.experienceTitle }}</h2>
+    <ol class="timeline">
+      @for (j of s.jobs; track j.company) {
+        <li class="job">
+          <p class="when">
+            <span>{{ j.period }}</span>
+            <span class="where">{{ j.place }}</span>
+          </p>
+          <div class="job-body">
+            <h3>{{ j.role }}, <span class="company">{{ j.company }}</span></h3>
+            <p class="context">{{ j.context }}</p>
+            @if (j.points.length) {
+              <ul>
+                @for (p of j.points; track $index) {
+                  <li>{{ p }}</li>
+                }
+              </ul>
+            }
+            @if (j.stack) {
+              <p class="stack">{{ j.stack }}</p>
+            }
+          </div>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="h-skills">
+    <h2 id="h-skills">{{ s.skillsTitle }}</h2>
+    <dl class="skills">
+      @for (g of s.skills; track g.group) {
+        <div>
+          <dt>{{ g.group }}</dt>
+          <dd>{{ g.items }}</dd>
+        </div>
+      }
+    </dl>
+  </section>
+
+  <section class="block" aria-labelledby="h-projects">
+    <h2 id="h-projects">{{ s.projectsTitle }}</h2>
+    <p class="lede">{{ s.projectsIntro }}</p>
+    <ul class="projects">
+      @for (p of s.projects; track p.href) {
+        <li>
+          <h3><a [href]="p.href" target="_blank" rel="noopener">{{ p.name }}</a></h3>
+          <p>{{ p.body }}</p>
+          <p class="stack">{{ p.stack }}</p>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="block split">
+    <div>
+      <h2>{{ s.educationTitle }}</h2>
+      <ul class="plain">
+        @for (e of s.education; track e.title) {
+          <li>
+            <strong>{{ e.title }}</strong>
+            <span>{{ e.place }}</span>
+            <span class="muted">{{ e.years }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+    <div>
+      <h2>{{ s.languagesTitle }}</h2>
+      <ul class="plain">
+        @for (l of s.languages; track l) {
+          <li>{{ l }}</li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">{{ s.contact.title }}</h2>
+    <p>{{ s.contact.body }}</p>
+    <p class="actions">
+      @for (l of s.contact.links; track l.href; let first = $first) {
+        <a class="btn" [class.btn-primary]="first" [href]="l.href" target="_blank" rel="me noopener">{{ l.label }}</a>
+      }
+    </p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>© {{ year }} Juan Sanoja. {{ s.footer }}</p>
+</footer>

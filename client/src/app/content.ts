@@ -111,7 +111,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       {
         company: 'ITTI Digital',
         role: 'Senior Software Engineer',
-        period: 'Dec 2023 – 2026',
+        period: 'Dec 2023 – Dec 2026',
         place: 'Remote, Paraguay',
         context: "Technology partner that built and ran the platforms of Ueno Bank, Paraguay's largest digital bank.",
         points: [
@@ -203,7 +203,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
     languages: ['Spanish, native', 'English, B2 (conversational)'],
     contact: {
       title: 'Let’s talk',
-      body: 'I’m looking for Senior Software Engineer and Tech Lead roles, remote from Argentina or with relocation. The fastest way to reach me is LinkedIn.',
+      body: 'I’m looking for Senior Software Engineer roles (backend or full stack), remote from Argentina or with relocation. The fastest way to reach me is LinkedIn.',
       links: [
         { label: 'LinkedIn', href: LINKEDIN },
         { label: 'GitHub', href: GITHUB },
@@ -259,7 +259,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       {
         company: 'ITTI Digital',
         role: 'Senior Software Engineer',
-        period: 'dic. 2023 – 2026',
+        period: 'dic. 2023 – dic. 2026',
         place: 'Remoto, Paraguay',
         context: 'Empresa de tecnología que construía y operaba las plataformas de ueno bank, el banco digital más grande de Paraguay.',
         points: [
